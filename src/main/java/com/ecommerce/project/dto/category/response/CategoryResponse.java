@@ -12,4 +12,9 @@ import java.util.List;
 @NoArgsConstructor
 public class CategoryResponse {
     List<CategoryDTO> content;
+    private Integer pageNumber;
+    private Integer pageSize;
+    private Long totalElement;
+    private  Integer totalPages;
+    private boolean lastPage;
 }

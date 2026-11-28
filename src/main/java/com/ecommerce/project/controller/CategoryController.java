@@ -1,5 +1,6 @@
 package com.ecommerce.project.controller;
 
+import com.ecommerce.project.config.AppConstants;
 import com.ecommerce.project.dto.category.request.CategoryDTO;
 import com.ecommerce.project.dto.category.response.CategoryResponse;
 import com.ecommerce.project.service.CategoryService;
@@ -17,7 +18,8 @@ public class CategoryController {
     private CategoryService categoryService;
 
     @GetMapping("/public/categories")
-    public ResponseEntity<CategoryResponse> getCategoryList(Integer pageNumber, Integer pageSize) {
+    public ResponseEntity<CategoryResponse> getCategoryList(@RequestParam(defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
+                                                            @RequestParam(defaultValue = AppConstants.PAGE_SIZE) Integer pageSize) {
         CategoryResponse allCategories = categoryService.getCategoryList(pageNumber, pageSize);
         return new ResponseEntity<>(allCategories, HttpStatus.OK);
     }

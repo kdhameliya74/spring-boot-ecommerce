@@ -13,7 +13,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -34,9 +33,13 @@ public class CategoryServiceImpl implements CategoryService {
             throw new APIException("No any category has been created yet");
         }
         List<CategoryDTO> categoryDTO = categoryList.stream().map(category -> modelMapper.map(category, CategoryDTO.class)).toList();
-
         CategoryResponse categoryResponse = new CategoryResponse();
         categoryResponse.setContent(categoryDTO);
+        categoryResponse.setPageNumber(pageNumber);
+        categoryResponse.setPageSize(pageSize);
+        categoryResponse.setTotalElement(categoryPage.getTotalElements());
+        categoryResponse.setTotalPages(categoryPage.getTotalPages());
+        categoryResponse.setLastPage(categoryPage.isLast());
         return categoryResponse;
     }
 
