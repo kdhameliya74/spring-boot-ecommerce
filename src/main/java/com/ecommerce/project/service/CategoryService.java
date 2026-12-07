@@ -4,7 +4,7 @@ import com.ecommerce.project.dto.category.request.CategoryDTO;
 import com.ecommerce.project.dto.category.response.CategoryResponse;
 
 public interface CategoryService {
-    CategoryResponse getCategoryList(Integer pageNumber, Integer pageSize);
+    CategoryResponse getCategoryList(Integer pageNumber, Integer pageSize, String sortBy, String orderBy);
 
     CategoryDTO createCategory(CategoryDTO categoryCreateRequest);
 
